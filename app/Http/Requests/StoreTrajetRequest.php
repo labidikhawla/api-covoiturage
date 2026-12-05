@@ -17,10 +17,10 @@ class StoreTrajetRequest extends FormRequest
             'ville_id' => ['required', 'integer', 'exists:villes,id'],
             'destination' => ['required', 'string', 'max:255'],
             'date_depart' => ['required', 'date'],
-            'places_disponibles' => ['required', 'integer', 'min:1'],
+            'places_disponibles' => ['required', 'integer', 'min:1', 'max:8'],
             'prix' => ['required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
-            'climatisation' => ['required', 'boolean'],
+            'climatisation' => ['sometimes', 'boolean'],
             'options' => ['nullable', 'array'],
             'options.*' => ['integer', 'exists:options,id'],
         ];

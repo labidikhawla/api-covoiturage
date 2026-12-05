@@ -17,10 +17,10 @@ class UpdateTrajetRequest extends FormRequest
             'ville_id' => ['sometimes', 'required', 'integer', 'exists:villes,id'],
             'destination' => ['sometimes', 'required', 'string', 'max:255'],
             'date_depart' => ['sometimes', 'required', 'date'],
-            'places_disponibles' => ['sometimes', 'required', 'integer', 'min:1'],
+            'places_disponibles' => ['sometimes', 'required', 'integer', 'min:1', 'max:8'],
             'prix' => ['sometimes', 'required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
-            'climatisation' => ['sometimes', 'required', 'boolean'],
+            'climatisation' => ['sometimes', 'boolean'],
             'options' => ['nullable', 'array'],
             'options.*' => ['integer', 'exists:options,id'],
         ];
