@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Trajet extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'ville_id',
@@ -41,6 +44,6 @@ class Trajet extends Model
 
     public function options(): BelongsToMany
     {
-        return $this->belongsToMany(Option::class);
+        return $this->belongsToMany(Option::class)->withTimestamps();
     }
 }

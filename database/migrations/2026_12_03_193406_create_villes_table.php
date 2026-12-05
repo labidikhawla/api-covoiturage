@@ -8,11 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('villes', function (Blueprint $table) {
-            $table->id();
-            $table->string('nom');
-            $table->string('gouvernorat');
-            $table->timestamps();
+    Schema::create('villes', function (Blueprint $table) {
+    $table->id();
+    $table->string('nom');
+    $table->string('slug')->unique();
+    $table->string('gouvernorat')->nullable();
+    $table->timestamps();
         });
     }
 
