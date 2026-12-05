@@ -12,6 +12,10 @@ class OptionResource extends JsonResource
         return [
             'id' => $this->id,
             'nom' => $this->nom,
+            'slug' => $this->slug,
+            'trajets_count' => $this->whenCounted('trajets'),
+            'created_at' => $this->created_at?->toIso8601String(),
+            'updated_at' => $this->updated_at?->toIso8601String(),
         ];
     }
 }
